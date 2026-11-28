@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 
 const msg = ref('IT-Assist')
 const naslovKvara = ref('')
@@ -7,6 +7,12 @@ const opisKvara = ref('')
 const kategorijaKvara = ref('Ostalo')
 const hitnostKvara = ref('Srednja')
 const prijave = ref([])
+onMounted(async () => {
+  const odgovor = await fetch('/api/prijave')
+  if (odgovor.ok) {
+    prijave.value = await odgovor.json()
+  }
+})
 const pretraga = ref('')
 const filtriranePrijave = computed(() => {
   const pojam = pretraga.value.trim().toLowerCase()

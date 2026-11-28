@@ -4,6 +4,8 @@ import { ref } from 'vue'
 const msg = ref('IT-Assist')
 const naslovKvara = ref('')
 const opisKvara = ref('')
+const kategorijaKvara = ref('Ostalo')
+const hitnostKvara = ref('Srednja')
 const prijava = ref(null)
 const prijave = ref([])
 
@@ -11,11 +13,15 @@ function prijaviKvar() {
   prijava.value = {
     naslov: naslovKvara.value,
     opis: opisKvara.value,
+    kategorija: kategorijaKvara.value,
+    hitnost: hitnostKvara.value,
     status: 'Otvorena'
   }
   prijave.value.push(prijava.value)
   naslovKvara.value = ''
 opisKvara.value = ''
+kategorijaKvara.value = 'Ostalo'
+hitnostKvara.value = 'Srednja'
 }
 </script>
 
@@ -26,6 +32,25 @@ opisKvara.value = ''
   <p>
   <label>Opis kvara: <textarea v-model="opisKvara" rows="3"></textarea></label>
 </p>
+<p>
+  <label>Kategorija:
+    <select v-model="kategorijaKvara">
+      <option>Računalo</option>
+      <option>Pisač</option>
+      <option>Mreža</option>
+      <option>Ostalo</option>
+    </select>
+  </label>
+</p>
+<p>
+  <label>Hitnost:
+    <select v-model="hitnostKvara">
+      <option>Niska</option>
+      <option>Srednja</option>
+      <option>Visoka</option>
+    </select>
+  </label>
+</p>
 <button type="button" @click="prijaviKvar" :disabled="!naslovKvara.trim() || !opisKvara.trim()">
   Prijavi kvar
 </button>
@@ -34,6 +59,8 @@ opisKvara.value = ''
   <li v-for="(kvar, indeks) in prijave" :key="indeks">
     <strong>{{ kvar.naslov }}</strong> — {{ kvar.status }}<br>
     Opis: {{ kvar.opis }}
+    Kategorija: {{ kvar.kategorija }}<br>
+    Hitnost: {{ kvar.hitnost }}<br>
   </li>
 </ol>
 </template>

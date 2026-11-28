@@ -22,15 +22,30 @@ const filtriranePrijave = computed(() => {
   )
 })
 let sljedeciId = 1
-function prijaviKvar() {
-  prijave.value.push({
-        id: sljedeciId++,
-    naslov: naslovKvara.value,
-    opis: opisKvara.value,
-    kategorija: kategorijaKvara.value,
-    hitnost: hitnostKvara.value,
+async function prijaviKvar() {
+ try {
+  const odgovor = await fetch('/api/prijave', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      naslov: naslovKvara.value,
+      opis: opisKvara.value,
+      kategorija: kategorijaKvara.value,
+      hitnost: hitnostKvara.value
     })
-  prijave.value.push(prijava.value)
+  })
+
+  if (!odgovor.ok) {
+    alert('Prijava nije spremljena. Provjeri naslov i opis.')
+    return
+  }
+
+  const novaPrijava = await odgovor.json()
+  prijave.value.push(novaPrijava)
+} catch {
+  alert('Ne mogu se povezati s backendom.')
+  return
+}
   naslovKvara.value = ''
 opisKvara.value = ''
 kategorijaKvara.value = 'Ostalo'

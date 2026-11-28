@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const msg = ref('IT-Assist')
 const naslovKvara = ref('')
@@ -8,6 +8,14 @@ const kategorijaKvara = ref('Ostalo')
 const hitnostKvara = ref('Srednja')
 const prijava = ref(null)
 const prijave = ref([])
+const pretraga = ref('')
+const filtriranePrijave = computed(() => {
+  const pojam = pretraga.value.trim().toLowerCase()
+
+  return prijave.value.filter(kvar =>
+    kvar.naslov.toLowerCase().includes(pojam)
+  )
+})
 
 function prijaviKvar() {
   prijava.value = {
@@ -55,8 +63,13 @@ hitnostKvara.value = 'Srednja'
   Prijavi kvar
 </button>
 <h2>Prijavljeni kvarovi</h2>
-<ol>
-  <li v-for="(kvar, indeks) in prijave" :key="indeks">
+<p>
+  <label>Traži po naslovu: <input v-model="pretraga" /></label>
+</p>
+<p v-if="prijave.length === 0">Još nema prijavljenih kvarova.</p>
+<p v-else-if="filtriranePrijave.length === 0">Nema prijava koje odgovaraju pretrazi.</p>
+<ol v-else>
+  <li v-for="(kvar, indeks) in filtriranePrijave" :key="indeks">
     <strong>{{ kvar.naslov }}</strong> — {{ kvar.status }}<br>
     Opis: {{ kvar.opis }}
     Kategorija: {{ kvar.kategorija }}<br>

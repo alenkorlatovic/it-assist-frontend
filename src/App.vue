@@ -6,7 +6,6 @@ const naslovKvara = ref('')
 const opisKvara = ref('')
 const kategorijaKvara = ref('Ostalo')
 const hitnostKvara = ref('Srednja')
-const prijava = ref(null)
 const prijave = ref([])
 const pretraga = ref('')
 const filtriranePrijave = computed(() => {
@@ -16,15 +15,15 @@ const filtriranePrijave = computed(() => {
     kvar.naslov.toLowerCase().includes(pojam)
   )
 })
-
+let sljedeciId = 1
 function prijaviKvar() {
-  prijava.value = {
+  prijave.value.push({
+        id: sljedeciId++,
     naslov: naslovKvara.value,
     opis: opisKvara.value,
     kategorija: kategorijaKvara.value,
     hitnost: hitnostKvara.value,
-    status: 'Otvorena'
-  }
+    })
   prijave.value.push(prijava.value)
   naslovKvara.value = ''
 opisKvara.value = ''
@@ -71,7 +70,7 @@ hitnostKvara.value = 'Srednja'
 <p v-if="prijave.length === 0">Još nema prijavljenih kvarova.</p>
 <p v-else-if="filtriranePrijave.length === 0">Nema prijava koje odgovaraju pretrazi.</p>
 <ol v-else>
-  <li v-for="(kvar, indeks) in filtriranePrijave" :key="indeks">
+  <li v-for="(kvar, indeks) in filtriranePrijave" :key="kvar.id">
     <strong>{{ kvar.naslov }}</strong> — {{ kvar.status }}<br>
     Opis: {{ kvar.opis }}
     Kategorija: {{ kvar.kategorija }}<br>

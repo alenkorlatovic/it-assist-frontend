@@ -1,0 +1,39 @@
+<script setup>
+import { ref } from 'vue'
+
+const msg = ref('IT-Assist')
+const naslovKvara = ref('')
+const opisKvara = ref('')
+const prijava = ref(null)
+const prijave = ref([])
+
+function prijaviKvar() {
+  prijava.value = {
+    naslov: naslovKvara.value,
+    opis: opisKvara.value,
+    status: 'Otvorena'
+  }
+  prijave.value.push(prijava.value)
+  naslovKvara.value = ''
+opisKvara.value = ''
+}
+</script>
+
+
+<template>
+  <h1>{{ msg }}</h1>
+  <label>Naslov kvara: <input v-model="naslovKvara" /></label>
+  <p>
+  <label>Opis kvara: <textarea v-model="opisKvara" rows="3"></textarea></label>
+</p>
+<button type="button" @click="prijaviKvar" :disabled="!naslovKvara.trim() || !opisKvara.trim()">
+  Prijavi kvar
+</button>
+<h2>Prijavljeni kvarovi</h2>
+<ol>
+  <li v-for="(kvar, indeks) in prijave" :key="indeks">
+    <strong>{{ kvar.naslov }}</strong> — {{ kvar.status }}<br>
+    Opis: {{ kvar.opis }}
+  </li>
+</ol>
+</template>

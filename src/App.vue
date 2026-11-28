@@ -63,8 +63,10 @@ hitnostKvara.value = 'Srednja'
   Prijavi kvar
 </button>
 <h2>Prijavljeni kvarovi</h2>
+<p>Prikazano: {{ filtriranePrijave.length }} od {{ prijave.length }}</p>
 <p>
   <label>Traži po naslovu: <input v-model="pretraga" /></label>
+  <button v-if="pretraga" type="button" @click="pretraga = ''">Očisti pretragu</button>
 </p>
 <p v-if="prijave.length === 0">Još nema prijavljenih kvarova.</p>
 <p v-else-if="filtriranePrijave.length === 0">Nema prijava koje odgovaraju pretrazi.</p>

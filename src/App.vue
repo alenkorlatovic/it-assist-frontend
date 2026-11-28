@@ -21,7 +21,7 @@ const filtriranePrijave = computed(() => {
     kvar.naslov.toLowerCase().includes(pojam)
   )
 })
-let sljedeciId = 1
+
 async function prijaviKvar() {
  try {
   const odgovor = await fetch('/api/prijave', {

@@ -18,6 +18,21 @@ const emailPrijave = ref('')
 const lozinkaPrijave = ref('')
 const greskaPrijave = ref('')
 const prijavljeniKorisnik = ref(null)
+async function odjaviSe() {
+  greskaPrijave.value = ''
+
+  try {
+    const odgovor = await fetch('/api/auth/logout', { method: 'POST' })
+    if (!odgovor.ok) {
+      greskaPrijave.value = 'Odjava nije uspjela. Pokušaj ponovno.'
+      return
+    }
+
+    prijavljeniKorisnik.value = null
+  } catch {
+    greskaPrijave.value = 'Nije moguće povezati se sa serverom.'
+  }
+}
 async function prijaviSe() {
   greskaPrijave.value = ''
 
@@ -112,7 +127,11 @@ hitnostKvara.value = 'Srednja'
   <button type="submit">Prijavi se</button>
   <p v-if="greskaPrijave" role="alert">{{ greskaPrijave }}</p>
 </form>
-<p v-else>Prijavljen si kao: {{ prijavljeniKorisnik.email }}</p>
+<div v-else>
+  <p>Prijavljen si kao: {{ prijavljeniKorisnik.email }}</p>
+  <button type="button" @click="odjaviSe">Odjavi se</button>
+  <p v-if="greskaPrijave" role="alert">{{ greskaPrijave }}</p>
+</div>
   <label>Naslov kvara: <input v-model="naslovKvara" /></label>
   <p>
   <label>Opis kvara: <textarea v-model="opisKvara" rows="3"></textarea></label>

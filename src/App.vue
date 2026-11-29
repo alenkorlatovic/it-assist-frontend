@@ -14,6 +14,42 @@ onMounted(async () => {
   }
 })
 const pretraga = ref('')
+const emailPrijave = ref('')
+const lozinkaPrijave = ref('')
+const greskaPrijave = ref('')
+const prijavljeniKorisnik = ref(null)
+async function prijaviSe() {
+  greskaPrijave.value = ''
+
+  try {
+    const odgovor = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: emailPrijave.value,
+        lozinka: lozinkaPrijave.value
+      })
+    })
+
+    if (!odgovor.ok) {
+      greskaPrijave.value = odgovor.status === 401
+        ? 'E-mail ili lozinka nisu ispravni.'
+        : 'Prijava nije uspjela. Pokušaj ponovno.'
+      return
+    }
+
+    const profil = await fetch('/api/auth/me')
+    if (!profil.ok) {
+      greskaPrijave.value = 'Nije moguće učitati podatke o korisniku.'
+      return
+    }
+
+    prijavljeniKorisnik.value = await profil.json()
+    lozinkaPrijave.value = ''
+  } catch {
+    greskaPrijave.value = 'Nije moguće dovršiti prijavu. Provjeri radi li backend.'
+  }
+}
 const filtriranePrijave = computed(() => {
   const pojam = pretraga.value.trim().toLowerCase()
 
@@ -56,6 +92,27 @@ hitnostKvara.value = 'Srednja'
 
 <template>
   <h1>{{ msg }}</h1>
+ <form v-if="!prijavljeniKorisnik" @submit.prevent="prijaviSe">
+  <h2>Prijava korisnika</h2>
+
+  <p>
+    <label>
+      E-mail:
+      <input v-model.trim="emailPrijave" type="email" autocomplete="username" required />
+    </label>
+  </p>
+
+  <p>
+    <label>
+      Lozinka:
+      <input v-model="lozinkaPrijave" type="password" autocomplete="current-password" required />
+    </label>
+  </p>
+
+  <button type="submit">Prijavi se</button>
+  <p v-if="greskaPrijave" role="alert">{{ greskaPrijave }}</p>
+</form>
+<p v-else>Prijavljen si kao: {{ prijavljeniKorisnik.email }}</p>
   <label>Naslov kvara: <input v-model="naslovKvara" /></label>
   <p>
   <label>Opis kvara: <textarea v-model="opisKvara" rows="3"></textarea></label>

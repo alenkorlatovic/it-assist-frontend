@@ -135,6 +135,23 @@ async function preuzmiKvar(id) {
     alert('Nije moguće povezati se s poslužiteljem.');
   }
 }
+async function rijesiKvar(id) {
+  try {
+    const odgovor = await fetch(`/api/prijave/${id}/rijesi`, {
+      method: 'PATCH'
+    });
+
+    if (!odgovor.ok) {
+      const podaci = await odgovor.json().catch(() => null);
+      alert(podaci?.poruka ?? 'Rješavanje prijave nije uspjelo.');
+      return;
+    }
+
+    prijave.value = prijave.value.filter(kvar => kvar.id !== id);
+  } catch {
+    alert('Rješavanje prijave nije uspjelo.');
+  }
+}
 </script>
 
 
@@ -211,6 +228,13 @@ async function preuzmiKvar(id) {
   @click="preuzmiKvar(kvar.id)"
 >
   Preuzmi
+</button>
+<button
+  v-if="prijavljeniKorisnik?.uloga === 'tehnicar' && kvar.status === 'U radu'"
+  type="button"
+  @click="rijesiKvar(kvar.id)"
+>
+  Označi kao riješenu
 </button>
   </li>
 </ol>

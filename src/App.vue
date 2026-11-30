@@ -13,6 +13,19 @@ onMounted(async () => {
     prijave.value = await odgovor.json()
   }
 })
+onMounted(async () => {
+  try {
+    const odgovor = await fetch('/api/auth/me')
+
+    if (odgovor.ok) {
+      prijavljeniKorisnik.value = await odgovor.json()
+    } else if (odgovor.status !== 401) {
+      greskaPrijave.value = 'Nije moguće provjeriti prijavu.'
+    }
+  } catch {
+    greskaPrijave.value = 'Nije moguće povezati se sa serverom.'
+  }
+})
 const pretraga = ref('')
 const emailPrijave = ref('')
 const lozinkaPrijave = ref('')

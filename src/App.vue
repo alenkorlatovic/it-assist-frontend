@@ -7,18 +7,19 @@ const opisKvara = ref('')
 const kategorijaKvara = ref('Ostalo')
 const hitnostKvara = ref('Srednja')
 const prijave = ref([])
-onMounted(async () => {
+async function ucitajPrijave() {
   const odgovor = await fetch('/api/prijave')
   if (odgovor.ok) {
     prijave.value = await odgovor.json()
   }
-})
+}
 onMounted(async () => {
   try {
     const odgovor = await fetch('/api/auth/me')
 
     if (odgovor.ok) {
       prijavljeniKorisnik.value = await odgovor.json()
+      await ucitajPrijave()
     } else if (odgovor.status !== 401) {
       greskaPrijave.value = 'Nije moguće provjeriti prijavu.'
     }
@@ -42,6 +43,7 @@ async function odjaviSe() {
     }
 
     prijavljeniKorisnik.value = null
+    prijave.value = []
   } catch {
     greskaPrijave.value = 'Nije moguće povezati se sa serverom.'
   }
@@ -74,6 +76,7 @@ async function prijaviSe() {
 
     prijavljeniKorisnik.value = await profil.json()
     lozinkaPrijave.value = ''
+    await ucitajPrijave()
   } catch {
     greskaPrijave.value = 'Nije moguće dovršiti prijavu. Provjeri radi li backend.'
   }

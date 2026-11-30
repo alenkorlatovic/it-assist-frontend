@@ -118,6 +118,23 @@ opisKvara.value = ''
 kategorijaKvara.value = 'Ostalo'
 hitnostKvara.value = 'Srednja'
 }
+async function preuzmiKvar(id) {
+  try {
+    const odgovor = await fetch(`/api/prijave/${id}/preuzmi`, {
+      method: 'PATCH'
+    });
+
+    if (!odgovor.ok) {
+      const podaci = await odgovor.json().catch(() => null);
+      alert(podaci?.poruka ?? 'Preuzimanje kvara nije uspjelo.');
+      return;
+    }
+
+    prijave.value = prijave.value.filter(kvar => kvar.id !== id);
+  } catch {
+    alert('Nije moguće povezati se s poslužiteljem.');
+  }
+}
 </script>
 
 
@@ -188,6 +205,13 @@ hitnostKvara.value = 'Srednja'
     Opis: {{ kvar.opis }}
     Kategorija: {{ kvar.kategorija }}<br>
     Hitnost: {{ kvar.hitnost }}<br>
+    <button
+  v-if="prijavljeniKorisnik?.uloga === 'tehnicar' && kvar.status === 'Otvorena'"
+  type="button"
+  @click="preuzmiKvar(kvar.id)"
+>
+  Preuzmi
+</button>
   </li>
 </ol>
 </template>

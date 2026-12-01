@@ -130,7 +130,9 @@ async function preuzmiKvar(id) {
       return;
     }
 
-    prijave.value = prijave.value.filter(kvar => kvar.id !== id);
+    prijave.value = prijave.value.map(kvar =>
+  kvar.id === id ? { ...kvar, status: 'U radu' } : kvar
+);
   } catch {
     alert('Nije moguće povezati se s poslužiteljem.');
   }
@@ -282,13 +284,7 @@ async function vratiPrijavuURad(id) {
 >
   Zatvori prijavu
 </button>
-<button
-  v-if="prijavljeniKorisnik?.uloga === 'zaposlenik' && kvar.status === 'Riješena'"
-  type="button"
-  @click="vratiPrijavuURad(kvar.id)"
->
-  Vrati u rad
-</button>
+
   </li>
 </ol>
 </template>

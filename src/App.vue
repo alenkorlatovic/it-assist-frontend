@@ -152,6 +152,26 @@ async function rijesiKvar(id) {
     alert('Rješavanje prijave nije uspjelo.');
   }
 }
+async function zatvoriPrijavu(id) {
+  try {
+    const odgovor = await fetch(`/api/prijave/${id}/zatvori`, {
+      method: 'PATCH'
+    });
+
+    if (!odgovor.ok) {
+      const podaci = await odgovor.json().catch(() => null);
+      alert(podaci?.poruka ?? 'Zatvaranje prijave nije uspjelo.');
+      return;
+    }
+
+    prijave.value = prijave.value.map(kvar =>
+      kvar.id === id ? { ...kvar, status: 'Zatvorena' } : kvar
+    );
+  } catch {
+    alert('Nije moguće povezati se s poslužiteljem.');
+  }
+}
+
 </script>
 
 
@@ -235,6 +255,13 @@ async function rijesiKvar(id) {
   @click="rijesiKvar(kvar.id)"
 >
   Označi kao riješenu
+</button>
+<button
+  v-if="prijavljeniKorisnik?.uloga === 'zaposlenik' && kvar.status === 'Riješena'"
+  type="button"
+  @click="zatvoriPrijavu(kvar.id)"
+>
+  Zatvori prijavu
 </button>
   </li>
 </ol>

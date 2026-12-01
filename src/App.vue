@@ -171,6 +171,25 @@ async function zatvoriPrijavu(id) {
     alert('Nije moguće povezati se s poslužiteljem.');
   }
 }
+async function vratiPrijavuURad(id) {
+  try {
+    const odgovor = await fetch(`/api/prijave/${id}/vrati-u-rad`, {
+      method: 'PATCH'
+    });
+
+    if (!odgovor.ok) {
+      const podaci = await odgovor.json().catch(() => null);
+      alert(podaci?.poruka ?? 'Vraćanje prijave u rad nije uspjelo.');
+      return;
+    }
+
+    prijave.value = prijave.value.map(kvar =>
+      kvar.id === id ? { ...kvar, status: 'U radu' } : kvar
+    );
+  } catch {
+    alert('Nije moguće povezati se s poslužiteljem.');
+  }
+}
 
 </script>
 
@@ -262,6 +281,13 @@ async function zatvoriPrijavu(id) {
   @click="zatvoriPrijavu(kvar.id)"
 >
   Zatvori prijavu
+</button>
+<button
+  v-if="prijavljeniKorisnik?.uloga === 'zaposlenik' && kvar.status === 'Riješena'"
+  type="button"
+  @click="vratiPrijavuURad(kvar.id)"
+>
+  Vrati u rad
 </button>
   </li>
 </ol>

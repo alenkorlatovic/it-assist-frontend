@@ -303,6 +303,13 @@ async function vratiPrijavuURad(id) {
 >
   Zatvori prijavu
 </button>
+<button
+  v-if="prijavljeniKorisnik?.uloga === 'zaposlenik' && kvar.status === 'Riješena'"
+  type="button"
+  @click="vratiPrijavuURad(kvar.id)"
+>
+  Vrati u rad
+</button>
 
   </li>
 </ol>

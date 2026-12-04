@@ -276,7 +276,7 @@ async function vratiPrijavuURad(id) {
 </p>
 <p v-if="prijave.length === 0">Još nema prijavljenih kvarova.</p>
 <p v-else-if="filtriranePrijave.length === 0">Nema prijava koje odgovaraju pretrazi.</p>
-<ol v-else>
+<ol v-else class="popis-kvarova">
   <li v-for="(kvar, indeks) in filtriranePrijave" :key="kvar.id">
     <strong>{{ kvar.naslov }}</strong> — {{ kvar.status }}<br>
     Opis: {{ kvar.opis }}
@@ -371,5 +371,24 @@ button:disabled {
 .prijava-kartica label {
   display: grid;
   gap: 6px;
+}
+.popis-kvarova {
+  max-width: 600px;
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+.popis-kvarova > li {
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.popis-kvarova button {
+  margin-top: 8px;
 }
 </style>

@@ -83,10 +83,26 @@ async function prijaviSe() {
 }
 const filtriranePrijave = computed(() => {
   const pojam = pretraga.value.trim().toLowerCase()
-
-  return prijave.value.filter(kvar =>
+  const rezultat = prijave.value.filter(kvar =>
     kvar.naslov.toLowerCase().includes(pojam)
   )
+
+  if (prijavljeniKorisnik.value?.uloga !== 'tehnicar') {
+    return rezultat
+  }
+
+  const redoslijedHitnosti = { Visoka: 3, Srednja: 2, Niska: 1 }
+
+  return rezultat.sort((a, b) => {
+    const aOtvorena = a.status === 'Otvorena'
+    const bOtvorena = b.status === 'Otvorena'
+
+    if (aOtvorena !== bOtvorena) return aOtvorena ? -1 : 1
+    if (!aOtvorena) return 0
+
+    return (redoslijedHitnosti[b.hitnost] ?? 0) -
+           (redoslijedHitnosti[a.hitnost] ?? 0)
+  })
 })
 
 async function prijaviKvar() {

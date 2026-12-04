@@ -239,6 +239,8 @@ async function vratiPrijavuURad(id) {
   <button type="button" @click="odjaviSe">Odjavi se</button>
   <p v-if="greskaPrijave" role="alert">{{ greskaPrijave }}</p>
 </div>
+<section class="prijava-kartica">
+  <h2>Nova prijava kvara</h2>
   <label>Naslov kvara: <input v-model="naslovKvara" /></label>
   <p>
   <label>Opis kvara: <textarea v-model="opisKvara" rows="3"></textarea></label>
@@ -265,6 +267,7 @@ async function vratiPrijavuURad(id) {
 <button type="button" @click="prijaviKvar" :disabled="!naslovKvara.trim() || !opisKvara.trim()">
   Prijavi kvar
 </button>
+</section>
 <h2>Prijavljeni kvarovi</h2>
 <p>Prikazano: {{ filtriranePrijave.length }} od {{ prijave.length }}</p>
 <p>
@@ -304,3 +307,69 @@ async function vratiPrijavuURad(id) {
   </li>
 </ol>
 </template>
+<style>
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #172033;
+  font-family: system-ui, sans-serif;
+}
+
+#app {
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h1 {
+  color: #163c6b;
+}
+
+form, .prijava-kartica {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+}
+
+input,
+textarea,
+select {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #aebccd;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #1d4e89;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.prijava-kartica {
+  box-sizing: border-box;
+  max-width: 600px;
+  margin-top: 16px;
+}
+
+.prijava-kartica h2 {
+  margin-top: 0;
+}
+
+.prijava-kartica label {
+  display: grid;
+  gap: 6px;
+}
+</style>
